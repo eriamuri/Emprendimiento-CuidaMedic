@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario - CuidaMed</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        .cal-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        .cal-header h2 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .calendar-container {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 20px;
+        }
+        .calendar-month-selector {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+        .month-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--primary);
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+        .month-btn:hover {
+            background: var(--primary-bg);
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+        .weekday-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .calendar-day {
+            position: relative;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-main);
+        }
+        .calendar-day:hover {
+            background: var(--border-color);
+        }
+        .calendar-day.empty {
+            cursor: default;
+            background: none !important;
+        }
+        .calendar-day.today {
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-weight: 800;
+            box-shadow: inset 0 0 0 1.5px var(--primary-light);
+        }
+        .calendar-day.selected {
+            background: var(--primary) !important;
+            color: white !important;
+            font-weight: 800;
+            box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3);
+        }
+        .day-indicator {
+            position: absolute;
+            bottom: 4px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+        }
+        .day-indicator.med {
+            background: var(--primary-light);
+            left: calc(50% - 4px);
+        }
+        .day-indicator.cita {
+            background: var(--accent-blue);
+            left: calc(50% + 2px);
+        }
+        .day-events {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-bottom: 10px;
+        }
+        .day-events h3 {
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            color: var(--text-main);
+        }
+        .event-card {
+            background: var(--card-bg);
+            border-left: 4px solid var(--primary);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            box-shadow: var(--shadow-sm);
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .event-card.appointment {
+            border-left-color: var(--accent-blue);
+        }
+        .event-time {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+        .event-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .event-desc {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="telefono">
+    <!-- Status Bar Mockup -->
+    <div class="status-bar">
+        <span class="time" id="status-time">09:43</span>
+        <div class="icons">
+            <span>📶</span>
+            <span>🛜</span>
+            <span>100% 🔋</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="app-content fade-in">
+        <div class="cal-header">
+            <a href="dashboard.html" class="back-btn">⬅️</a>
+            <h2>Calendario</h2>
+        </div>
+
+        <!-- Interactive Monthly Calendar -->
+        <div class="calendar-container">
+            <div class="calendar-month-selector">
+                <button class="month-btn" id="prevMonth">◀</button>
+                <span id="monthYearLabel">Julio 2026</span>
+                <button class="month-btn" id="nextMonth">▶</button>
+            </div>
+            
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- Day Labels -->
+                <div class="weekday-label">Lu</div>
+                <div class="weekday-label">Ma</div>
+                <div class="weekday-label">Mi</div>
+                <div class="weekday-label">Ju</div>
+                <div class="weekday-label">Vi</div>
+                <div class="weekday-label">Sá</div>
+                <div class="weekday-label">Do</div>
+                
+                <!-- Days will be dynamically loaded -->
+            </div>
+        </div>
+
+        <!-- Events of the Selected Day -->
+        <div class="day-events">
+            <h3 id="selectedDayLabel">Eventos para hoy</h3>
+            <div id="eventsList">
+                <!-- Dynamic events display -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar Mockup -->
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Inicio</span>
+        </a>
+        <a href="medicamentos.html" class="nav-item">
+            <span class="nav-icon">💊</span>
+            <span class="nav-label">Dosis</span>
+        </a>
+        <a href="citas.html" class="nav-item">
+            <span class="nav-icon">📅</span>
+            <span class="nav-label">Citas</span>
+        </a>
+        <a href="alertas.html" class="nav-item">
+            <span class="nav-icon">🔔</span>
+            <span class="nav-label">Alertas</span>
+        </a>
+    </nav>
+    
+    <!-- Home Indicator -->
+    <div class="home-indicator"></div>
+</div>
+
+<script>
+    // Live Clock Update
+    function updateClock() {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        document.getElementById('status-time').textContent = `${hours}:${minutes}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Auth verification
+    const usuario = JSON.parse(localStorage.getItem("usuarioActivo"));
+    if(!usuario){
+        window.location.href="index.html";
+    }
+
+    // Calendar Engine
+    let currentYear = 2026;
+    let currentMonth = 6; // July (0-indexed is June, but let's use 6 for July)
+    let selectedDate = new Date(2026, 6, 6); // Mock today date as July 6, 2026
+
+    const months = [
+        "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+        "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+    ];
+
+    document.getElementById("prevMonth").addEventListener("click", () => {
+        currentMonth--;
+        if (currentMonth < 0) {
+            currentMonth = 11;
+            currentYear--;
+        }
+        renderCalendar();
+    });
+
+    document.getElementById("nextMonth").addEventListener("click", () => {
+        currentMonth++;
+        if (currentMonth > 11) {
+            currentMonth = 0;
+            currentYear++;
+        }
+        renderCalendar();
+    });
+
+    function renderCalendar() {
+        document.getElementById("monthYearLabel").textContent = `${months[currentMonth]} ${currentYear}`;
+        
+        const firstDayIndex = new Date(currentYear, currentMonth, 1).getDay();
+        // convert Sunday=0, Monday=1, ... to Monday=0, Tuesday=1 ... Sunday=6
+        let startDay = firstDayIndex === 0 ? 6 : firstDayIndex - 1;
+        
+        const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
+        
+        const grid = document.getElementById("calendarGrid");
+        // Clear previous day boxes
+        const dayBoxes = grid.querySelectorAll(".calendar-day");
+        dayBoxes.forEach(box => box.remove());
+
+        // Fill empty starting boxes
+        for (let i = 0; i < startDay; i++) {
+            const emptyBox = document.createElement("div");
+            emptyBox.className = "calendar-day empty";
+            grid.appendChild(emptyBox);
+        }
+
+        // Load data from localStorage to place indicators
+        const meds = JSON.parse(localStorage.getItem("medicamentos")) || [];
+        const citas = JSON.parse(localStorage.getItem("citas")) || [];
+
+        // Fill day boxes
+        for (let day = 1; day <= totalDays; day++) {
+            const dayBox = document.createElement("div");
+            dayBox.className = "calendar-day";
+            dayBox.innerText = day;
+            
+            const thisDate = new Date(currentYear, currentMonth, day);
+            
+            // Highlight today (Mock July 6, 2026)
+            if (currentYear === 2026 && currentMonth === 6 && day === 6) {
+                dayBox.classList.add("today");
+            }
+
+            // Highlight selected
+            if (selectedDate && 
+                selectedDate.getDate() === day && 
+                selectedDate.getMonth() === currentMonth && 
+                selectedDate.getFullYear() === currentYear) {
+                dayBox.classList.add("selected");
+            }
+
+            // Place indicators if date matches meds or appointments
+            const yyyy = currentYear;
+            const mm = String(currentMonth + 1).padStart(2, '0');
+            const dd = String(day).padStart(2, '0');
+            const dateStr = `${yyyy}-${mm}-${dd}`;
+
+            const hasCita = citas.some(c => c.fecha === dateStr);
+            const hasMed = meds.length > 0; // Meds occur every day in this mock
+
+            if (hasMed) {
+                const medIndicator = document.createElement("span");
+                medIndicator.className = "day-indicator med";
+                dayBox.appendChild(medIndicator);
+            }
+            if (hasCita) {
+                const citaIndicator = document.createElement("span");
+                citaIndicator.className = "day-indicator cita";
+                dayBox.appendChild(citaIndicator);
+            }
+
+            dayBox.addEventListener("click", () => {
+                selectedDate = new Date(currentYear, currentMonth, day);
+                renderCalendar();
+                renderEventsForSelectedDate();
+            });
+
+            grid.appendChild(dayBox);
+        }
+    }
+
+    function renderEventsForSelectedDate() {
+        const eventsList = document.getElementById("eventsList");
+        eventsList.innerHTML = "";
+
+        const yyyy = selectedDate.getFullYear();
+        const mm = String(selectedDate.getMonth() + 1).padStart(2, '0');
+        const dd = String(selectedDate.getDate()).padStart(2, '0');
+        const dateStr = `${yyyy}-${mm}-${dd}`;
+
+        const formatOptions = { weekday: 'long', day: 'numeric', month: 'long' };
+        document.getElementById("selectedDayLabel").textContent = `Eventos: ${selectedDate.toLocaleDateString("es-EC", formatOptions)}`;
+
+        const meds = JSON.parse(localStorage.getItem("medicamentos")) || [];
+        const citas = JSON.parse(localStorage.getItem("citas")) || [];
+
+        const dayCitas = citas.filter(c => c.fecha === dateStr);
+        // Show meds on calendar selection (we display them as general daily routine)
+        
+        let hasEvents = false;
+
+        // Show appointments first
+        dayCitas.forEach(cita => {
+            hasEvents = true;
+            const item = document.createElement("div");
+            item.className = "event-card appointment";
+            item.innerHTML = `
+                <div>
+                    <div class="event-title">${cita.doctor}</div>
+                    <div class="event-desc">📅 Cita de ${cita.especialidad}</div>
+                </div>
+                <div class="event-time">${cita.hora}</div>
+            `;
+            eventsList.appendChild(item);
+        });
+
+        // Show medications schedule
+        if (meds.length > 0) {
+            hasEvents = true;
+            meds.forEach(med => {
+                const item = document.createElement("div");
+                item.className = "event-card";
+                item.innerHTML = `
+                    <div>
+                        <div class="event-title">${med.nombre}</div>
+                        <div class="event-desc">💊 Tomar ${med.dosis} (${med.tomado ? 'Tomado' : 'Pendiente'})</div>
+                    </div>
+                    <div class="event-time">${med.hora}</div>
+                `;
+                eventsList.appendChild(item);
+            });
+        }
+
+        if (!hasEvents) {
+            eventsList.innerHTML = `
+                <div style="text-align: center; padding: 30px; color: var(--text-muted); font-size: 13px;">
+                    No hay eventos programados para este día.
+                </div>
+            `;
+        }
+    }
+
+    // Initial load
+    renderCalendar();
+    renderEventsForSelectedDate();
+</script>
+</body>
+</html>

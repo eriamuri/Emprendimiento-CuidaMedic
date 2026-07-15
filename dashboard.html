@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CuidaMed</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="telefono">
+    <!-- Status Bar Mockup -->
+    <div class="status-bar">
+        <span class="time" id="status-time">09:43</span>
+        <div class="icons">
+            <span>📶</span>
+            <span>🛜</span>
+            <span>100% 🔋</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="app-content fade-in">
+        <header class="dashboard-header">
+            <div class="user-profile">
+                <div class="avatar" id="avatarLetter">U</div>
+                <div class="welcome-text">
+                    <h2 id="saludo">Hola</h2>
+                    <span id="fecha">Cargando fecha...</span>
+                </div>
+            </div>
+            <button id="cerrarSesion" class="logout-btn" title="Cerrar Sesión">
+                <span>🚪</span>
+            </button>
+        </header>
+
+        <!-- Dynamic Summary Card -->
+        <section class="resumen">
+            <div class="section-title">
+                <h3>Resumen del día</h3>
+                <span class="pulse-indicator"></span>
+            </div>
+            
+            <div class="cardResumen">
+                <div class="resumen-item">
+                    <div class="resumen-icon pill-icon">💊</div>
+                    <div class="resumen-details">
+                        <h4>Medicamentos</h4>
+                        <p>Pendientes hoy</p>
+                    </div>
+                    <span class="resumen-badge badge-teal" id="medPendientesCount">3</span>
+                </div>
+                
+                <div class="resumen-item">
+                    <div class="resumen-icon calendar-icon">📅</div>
+                    <div class="resumen-details">
+                        <h4>Próxima Cita</h4>
+                        <p id="proxCitaFecha">15 de Julio</p>
+                    </div>
+                    <span class="resumen-text" id="proxCitaTime">10:30</span>
+                </div>
+                
+                <div class="resumen-item">
+                    <div class="resumen-icon alert-icon">🔔</div>
+                    <div class="resumen-details">
+                        <h4>Alertas activas</h4>
+                        <p>Atención requerida</p>
+                    </div>
+                    <span class="resumen-badge badge-rose" id="alertasCount">2</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid Options Menu -->
+        <section class="menu-section">
+            <h3>Accesos Rápidos</h3>
+            <div class="menu-grid">
+                <a href="medicamentos.html" class="menu-card card-teal">
+                    <div class="card-bg-glow"></div>
+                    <div class="card-icon">💊</div>
+                    <h4>Medicamentos</h4>
+                    <p>Horarios y dosis</p>
+                </a>
+                
+                <a href="citas.html" class="menu-card card-blue">
+                    <div class="card-bg-glow"></div>
+                    <div class="card-icon">📅</div>
+                    <h4>Citas Médicas</h4>
+                    <p>Agenda médica</p>
+                </a>
+                
+                <a href="calendario.html" class="menu-card card-orange">
+                    <div class="card-bg-glow"></div>
+                    <div class="card-icon">📆</div>
+                    <h4>Calendario</h4>
+                    <p>Vista mensual</p>
+                </a>
+                
+                <a href="estadisticas.html" class="menu-card card-green">
+                    <div class="card-bg-glow"></div>
+                    <div class="card-icon">📊</div>
+                    <h4>Estadísticas</h4>
+                    <p>Monitoreo de salud</p>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Bottom Navigation Bar Mockup -->
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item active">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Inicio</span>
+        </a>
+        <a href="medicamentos.html" class="nav-item">
+            <span class="nav-icon">💊</span>
+            <span class="nav-label">Dosis</span>
+        </a>
+        <a href="citas.html" class="nav-item">
+            <span class="nav-icon">📅</span>
+            <span class="nav-label">Citas</span>
+        </a>
+        <a href="alertas.html" class="nav-item">
+            <span class="nav-icon">🔔</span>
+            <span class="nav-label">Alertas</span>
+        </a>
+    </nav>
+    
+    <!-- Home Indicator -->
+    <div class="home-indicator"></div>
+</div>
+
+<script src="js/dashboard.js"></script>
+<script>
+    // Live Clock Update
+    function updateClock() {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        document.getElementById('status-time').textContent = `${hours}:${minutes}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+</script>
+</body>
+</html>

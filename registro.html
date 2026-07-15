@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - CuidaMed</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/registro.css">
+</head>
+<body>
+
+<div class="telefono">
+    <!-- Status Bar Mockup -->
+    <div class="status-bar">
+        <span class="time" id="status-time">09:43</span>
+        <div class="icons">
+            <span>📶</span>
+            <span>🛜</span>
+            <span>100% 🔋</span>
+        </div>
+    </div>
+
+    <div class="app-content fade-in">
+        <div class="header-container">
+            <a href="index.html" class="back-btn">⬅️</a>
+            <h2>Crear Cuenta</h2>
+        </div>
+
+        <p class="subtitle">Únete a CuidaMed y gestiona tu salud de forma inteligente.</p>
+
+        <div id="errorContainer"></div>
+
+        <form id="registroForm" class="registro-form">
+            <div class="input-row">
+                <div class="input-group">
+                    <span class="input-icon">👤</span>
+                    <input
+                        type="text"
+                        id="nombre"
+                        placeholder="Nombre"
+                        required
+                    >
+                </div>
+                <div class="input-group">
+                    <span class="input-icon">👤</span>
+                    <input
+                        type="text"
+                        id="apellido"
+                        placeholder="Apellido"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="input-group">
+                <span class="input-icon">💼</span>
+                <select id="tipo" required>
+                    <option value="" disabled selected>Seleccione un tipo</option>
+                    <option value="Cuidador">Cuidador</option>
+                    <option value="Paciente">Paciente</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <span class="input-icon">✉️</span>
+                <input
+                    type="email"
+                    id="correo"
+                    placeholder="Correo electrónico"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <span class="input-icon">🔒</span>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Contraseña"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn-primary">
+                Registrarse
+            </button>
+        </form>
+
+        <div class="register-footer">
+            <p>¿Ya tienes cuenta? <a href="index.html" class="login-link">Iniciar sesión</a></p>
+        </div>
+    </div>
+    
+    <!-- Home Indicator -->
+    <div class="home-indicator"></div>
+</div>
+
+<script src="js/registro.js"></script>
+<script>
+    // Live Clock Update
+    function updateClock() {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        document.getElementById('status-time').textContent = `${hours}:${minutes}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+</script>
+</body>
+</html>

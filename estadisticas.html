@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas - CuidaMed</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        .stats-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        .stats-header h2 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .stat-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icon-heart { background: var(--accent-red-bg); color: var(--accent-red); }
+        .icon-blood { background: var(--accent-orange-bg); color: var(--accent-orange); }
+        .icon-water { background: var(--accent-blue-bg); color: var(--accent-blue); }
+        .icon-sleep { background: #faf5ff; color: #a855f7; }
+
+        .stat-val {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-top: 4px;
+        }
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+        .chart-container {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 20px 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 20px;
+        }
+        .chart-container h3 {
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        /* CSS Bar Chart */
+        .bar-chart {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            height: 120px;
+            padding-top: 10px;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 8px;
+        }
+        .chart-bar-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+        .chart-bar {
+            width: 16px;
+            background: linear-gradient(180deg, var(--primary-light), var(--primary));
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            transition: height 0.6s ease;
+            height: 0; /* Animated */
+        }
+        .bar-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 6px;
+        }
+        .input-vitals-form {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 20px 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 10px;
+        }
+        .input-vitals-form h3 {
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .vital-slider-group {
+            margin-bottom: 12px;
+        }
+        .vital-slider-group label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .vital-slider-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            background: var(--border-color);
+            border-radius: 5px;
+            outline: none;
+            accent-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="telefono">
+    <!-- Status Bar Mockup -->
+    <div class="status-bar">
+        <span class="time" id="status-time">09:43</span>
+        <div class="icons">
+            <span>📶</span>
+            <span>🛜</span>
+            <span>100% 🔋</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="app-content fade-in">
+        <div class="stats-header">
+            <a href="dashboard.html" class="back-btn">⬅️</a>
+            <h2>Estadísticas</h2>
+        </div>
+
+        <!-- 2x2 Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon icon-heart">❤️</div>
+                <div class="stat-val" id="valHeart">72 bpm</div>
+                <div class="stat-label">Ritmo Cardíaco</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon icon-blood">🩺</div>
+                <div class="stat-val" id="valBlood">120/80</div>
+                <div class="stat-label">Presión Art.</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-water">💧</div>
+                <div class="stat-val" id="valWater">1.5 L</div>
+                <div class="stat-label">Hidratación</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-sleep">😴</div>
+                <div class="stat-val" id="valSleep">7.5 hrs</div>
+                <div class="stat-label">Sueño</div>
+            </div>
+        </div>
+
+        <!-- Interactive chart -->
+        <div class="chart-container">
+            <h3>Pasos Semanales</h3>
+            <div class="bar-chart">
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar" style="height: 45%; background: var(--border-color);"></div>
+                    <span class="bar-label">Lu</span>
+                </div>
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar" style="height: 65%; background: var(--border-color);"></div>
+                    <span class="bar-label">Ma</span>
+                </div>
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar" style="height: 50%; background: var(--border-color);"></div>
+                    <span class="bar-label">Mi</span>
+                </div>
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar" style="height: 80%;"></div>
+                    <span class="bar-label">Ju</span>
+                </div>
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar" style="height: 95%;"></div>
+                    <span class="bar-label">Vi</span>
+                </div>
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar" style="height: 35%; background: var(--accent-orange);"></div>
+                    <span class="bar-label">Sá</span>
+                </div>
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar" style="height: 55%;"></div>
+                    <span class="bar-label">Do</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Update Vitals Form slider -->
+        <div class="input-vitals-form">
+            <h3>Actualizar Signos Vitales</h3>
+            
+            <div class="vital-slider-group">
+                <label>Ritmo Cardíaco: <span id="labelHeart">72 bpm</span></label>
+                <input type="range" id="inputHeart" min="50" max="150" value="72">
+            </div>
+
+            <div class="vital-slider-group">
+                <label>Hidratación: <span id="labelWater">1.5 L</span></label>
+                <input type="range" id="inputWater" min="0" max="4" step="0.1" value="1.5">
+            </div>
+
+            <div class="vital-slider-group">
+                <label>Horas de Sueño: <span id="labelSleep">7.5 hrs</span></label>
+                <input type="range" id="inputSleep" min="3" max="12" step="0.5" value="7.5">
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar Mockup -->
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Inicio</span>
+        </a>
+        <a href="medicamentos.html" class="nav-item">
+            <span class="nav-icon">💊</span>
+            <span class="nav-label">Dosis</span>
+        </a>
+        <a href="citas.html" class="nav-item">
+            <span class="nav-icon">📅</span>
+            <span class="nav-label">Citas</span>
+        </a>
+        <a href="alertas.html" class="nav-item">
+            <span class="nav-icon">🔔</span>
+            <span class="nav-label">Alertas</span>
+        </a>
+    </nav>
+    
+    <!-- Home Indicator -->
+    <div class="home-indicator"></div>
+</div>
+
+<script>
+    // Live Clock Update
+    function updateClock() {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        document.getElementById('status-time').textContent = `${hours}:${minutes}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Auth verification
+    const usuario = JSON.parse(localStorage.getItem("usuarioActivo"));
+    if(!usuario){
+        window.location.href="index.html";
+    }
+
+    // Dynamic sign handlers
+    const valHeart = document.getElementById("valHeart");
+    const valWater = document.getElementById("valWater");
+    const valSleep = document.getElementById("valSleep");
+    
+    const labelHeart = document.getElementById("labelHeart");
+    const labelWater = document.getElementById("labelWater");
+    const labelSleep = document.getElementById("labelSleep");
+
+    const inputHeart = document.getElementById("inputHeart");
+    const inputWater = document.getElementById("inputWater");
+    const inputSleep = document.getElementById("inputSleep");
+
+    // Load initial values from localStorage if exist, else write defaults
+    let vitals = JSON.parse(localStorage.getItem("vitals")) || { heart: 72, blood: "120/80", water: 1.5, sleep: 7.5 };
+
+    function updateUIValues() {
+        valHeart.innerText = `${vitals.heart} bpm`;
+        labelHeart.innerText = `${vitals.heart} bpm`;
+        inputHeart.value = vitals.heart;
+
+        valWater.innerText = `${vitals.water} L`;
+        labelWater.innerText = `${vitals.water} L`;
+        inputWater.value = vitals.water;
+
+        valSleep.innerText = `${vitals.sleep} hrs`;
+        labelSleep.innerText = `${vitals.sleep} hrs`;
+        inputSleep.value = vitals.sleep;
+        
+        document.getElementById("valBlood").innerText = vitals.blood;
+    }
+
+    updateUIValues();
+
+    // Event listeners for ranges
+    inputHeart.addEventListener("input", (e) => {
+        vitals.heart = e.target.value;
+        vitals.blood = vitals.heart > 100 ? "135/90" : "120/80"; // mock blood pressure based on heart rate
+        localStorage.setItem("vitals", JSON.stringify(vitals));
+        updateUIValues();
+    });
+
+    inputWater.addEventListener("input", (e) => {
+        vitals.water = e.target.value;
+        localStorage.setItem("vitals", JSON.stringify(vitals));
+        updateUIValues();
+    });
+
+    inputSleep.addEventListener("input", (e) => {
+        vitals.sleep = e.target.value;
+        localStorage.setItem("vitals", JSON.stringify(vitals));
+        updateUIValues();
+    });
+</script>
+</body>
+</html>

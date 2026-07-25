@@ -4,8 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alertas - CuidaMed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/app-fast.js" defer></script>
     <style>
         .alerts-header {
             display: flex;
@@ -15,14 +19,14 @@
             margin-bottom: 20px;
         }
         .alerts-header h2 {
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 800;
             letter-spacing: -0.5px;
         }
         .clear-all-btn {
             background: none;
             border: none;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 700;
             color: var(--accent-red);
             cursor: pointer;
@@ -34,19 +38,21 @@
         .alerts-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
             flex: 1;
             overflow-y: auto;
             padding-bottom: 20px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(244, 63, 94, 0.4) transparent;
         }
         .alert-item-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
-            padding: 16px;
+            padding: 18px;
             display: flex;
             align-items: flex-start;
-            gap: 14px;
+            gap: 16px;
             box-shadow: var(--shadow-sm);
             transition: var(--transition);
             position: relative;
@@ -56,21 +62,21 @@
             background: #fffbfa;
         }
         .alert-badge-dot {
-            width: 8px;
-            height: 8px;
+            width: 9px;
+            height: 9px;
             border-radius: 50%;
             background: var(--accent-red);
             position: absolute;
-            top: 16px;
-            right: 16px;
+            top: 18px;
+            right: 18px;
         }
         .alert-item-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
             background: var(--accent-red-bg);
             color: var(--accent-red);
-            font-size: 20px;
+            font-size: 24px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -81,22 +87,22 @@
             padding-right: 12px;
         }
         .alert-item-text {
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 14px;
+            font-weight: 700;
             line-height: 1.4;
             color: var(--text-main);
         }
         .alert-item-date {
-            font-size: 11px;
+            font-size: 12px;
             color: var(--text-muted);
             margin-top: 4px;
-            font-weight: 500;
+            font-weight: 600;
         }
         .delete-alert-btn {
             background: none;
             border: none;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 18px;
             opacity: 0.3;
             transition: var(--transition);
         }
@@ -144,7 +150,7 @@
             <span class="nav-label">Dosis</span>
         </a>
         <a href="citas.html" class="nav-item">
-            <span class="nav-icon">📅</span>
+            <span class="nav-icon">🩺</span>
             <span class="nav-label">Citas</span>
         </a>
         <a href="alertas.html" class="nav-item active">
@@ -158,16 +164,6 @@
 </div>
 
 <script>
-    // Live Clock Update
-    function updateClock() {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, '0');
-        const minutes = String(now.getMinutes()).padStart(2, '0');
-        document.getElementById('status-time').textContent = `${hours}:${minutes}`;
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-
     // Auth verification
     const usuario = JSON.parse(localStorage.getItem("usuarioActivo"));
     if(!usuario){

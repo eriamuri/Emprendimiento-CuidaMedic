@@ -4,8 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Citas Médicas - CuidaMed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/app-fast.js" defer></script>
     <style>
         .citas-header {
             display: flex;
@@ -15,7 +19,7 @@
             margin-bottom: 20px;
         }
         .citas-header h2 {
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 800;
             letter-spacing: -0.5px;
         }
@@ -23,11 +27,11 @@
             background: var(--accent-blue);
             color: white;
             border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            font-size: 20px;
-            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 22px;
+            font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -42,19 +46,21 @@
         .citas-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
             flex: 1;
             overflow-y: auto;
             padding-bottom: 20px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(14, 165, 233, 0.4) transparent;
         }
         .cita-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
-            padding: 16px;
+            padding: 18px;
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 16px;
             box-shadow: var(--shadow-sm);
             transition: var(--transition);
         }
@@ -63,49 +69,63 @@
             box-shadow: var(--shadow-md);
         }
         .doctor-avatar {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
             background: var(--accent-blue-bg);
             color: var(--accent-blue);
-            font-size: 20px;
+            font-size: 22px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
+            font-weight: 800;
+            flex-shrink: 0;
         }
         .cita-info {
             flex: 1;
         }
         .cita-doctor {
-            font-size: 15px;
-            font-weight: 700;
+            font-size: 16px;
+            font-weight: 800;
             color: var(--text-main);
         }
         .cita-specialty {
-            font-size: 12px;
+            font-size: 13px;
             color: var(--text-muted);
-            font-weight: 500;
+            font-weight: 600;
+            margin-top: 2px;
         }
         .cita-date-time {
-            margin-top: 6px;
-            font-size: 12px;
+            margin-top: 8px;
+            font-size: 13px;
             font-weight: 700;
             color: var(--accent-blue);
             display: flex;
-            gap: 10px;
+            gap: 12px;
         }
-        .delete-cita-btn {
+        .action-btns {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .edit-cita-btn, .delete-cita-btn {
             background: transparent;
             border: none;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 18px;
             opacity: 0.4;
             transition: var(--transition);
+            padding: 4px;
+        }
+        .edit-cita-btn:hover {
+            opacity: 1;
+            color: var(--accent-blue);
+            transform: scale(1.1);
         }
         .delete-cita-btn:hover {
             opacity: 1;
             color: var(--accent-red);
+            transform: scale(1.1);
         }
         /* Modal Style */
         .modal {
@@ -141,13 +161,13 @@
             margin-bottom: 20px;
         }
         .modal-header h3 {
-            font-size: 18px;
+            font-size: 20px;
             font-weight: 800;
         }
         .close-modal-btn {
             background: none;
             border: none;
-            font-size: 20px;
+            font-size: 22px;
             cursor: pointer;
             color: var(--text-muted);
         }
@@ -155,6 +175,32 @@
             display: flex;
             flex-direction: column;
             gap: 16px;
+        }
+        /* Toast Confirmation Notification */
+        .toast-notification {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: #059669;
+            color: #ffffff;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toast-notification.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
         }
     </style>
 </head>
@@ -169,6 +215,12 @@
             <span>🛜</span>
             <span>100% 🔋</span>
         </div>
+    </div>
+
+    <!-- Success Confirmation Toast -->
+    <div class="toast-notification" id="toastNotification">
+        <span class="toast-icon">✅</span>
+        <span class="toast-msg" id="toastMsg">Se guardó exitosamente</span>
     </div>
 
     <!-- Main Content -->
@@ -196,7 +248,7 @@
             <span class="nav-label">Dosis</span>
         </a>
         <a href="citas.html" class="nav-item active">
-            <span class="nav-icon">📅</span>
+            <span class="nav-icon">🩺</span>
             <span class="nav-label">Citas</span>
         </a>
         <a href="alertas.html" class="nav-item">
@@ -205,11 +257,11 @@
         </a>
     </nav>
 
-    <!-- Modal for adding appointments -->
+    <!-- Modal for adding/editing appointments -->
     <div class="modal" id="addModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>Programar Cita</h3>
+                <h3 id="modalTitle">Programar Cita</h3>
                 <button class="close-modal-btn" id="closeAddModal">✕</button>
             </div>
             
@@ -230,7 +282,7 @@
                     <span class="input-icon">⏰</span>
                     <input type="time" id="newCitaHora" required>
                 </div>
-                <button type="submit" class="btn-primary" style="background: linear-gradient(135deg, var(--accent-blue), #0284c7); box-shadow: 0 10px 20px rgba(14,165,233,0.2);">Programar Cita</button>
+                <button type="submit" id="submitBtn" class="btn-primary" style="background: linear-gradient(135deg, var(--accent-blue), #0284c7); box-shadow: 0 10px 20px rgba(14,165,233,0.2);">Programar Cita</button>
             </form>
         </div>
     </div>
@@ -240,26 +292,43 @@
 </div>
 
 <script>
-    // Live Clock Update
-    function updateClock() {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, '0');
-        const minutes = String(now.getMinutes()).padStart(2, '0');
-        document.getElementById('status-time').textContent = `${hours}:${minutes}`;
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-
     // Auth verification
     const usuario = JSON.parse(localStorage.getItem("usuarioActivo"));
     if(!usuario){
         window.location.href="index.html";
     }
 
+    let editingCitaId = null;
+
+    // Toast Notification helper
+    function showToast(msg = "Se guardó exitosamente") {
+        const toast = document.getElementById("toastNotification");
+        const toastMsg = document.getElementById("toastMsg");
+        if (!toast) return;
+        toastMsg.innerText = msg;
+        toast.classList.add("show");
+        setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2500);
+    }
+
     // Modal Control
     const modal = document.getElementById("addModal");
-    document.getElementById("openAddModal").addEventListener("click", () => modal.style.display = "flex");
-    document.getElementById("closeAddModal").addEventListener("click", () => modal.style.display = "none");
+    const modalTitle = document.getElementById("modalTitle");
+    const submitBtn = document.getElementById("submitBtn");
+
+    document.getElementById("openAddModal").addEventListener("click", () => {
+        editingCitaId = null;
+        modalTitle.innerText = "Programar Cita";
+        submitBtn.innerText = "Programar Cita";
+        document.getElementById("addCitaForm").reset();
+        modal.style.display = "flex";
+    });
+
+    document.getElementById("closeAddModal").addEventListener("click", () => {
+        modal.style.display = "none";
+        editingCitaId = null;
+    });
     
     // Load & Render appointments
     function loadCitas() {
@@ -270,9 +339,9 @@
         if (citas.length === 0) {
             citasList.innerHTML = `
                 <div style="text-align: center; margin-top: 80px; color: var(--text-muted);">
-                    <div style="font-size: 50px; margin-bottom: 16px;">📅</div>
-                    <h3>No tienes citas</h3>
-                    <p style="font-size: 13px; margin-top: 6px;">Programa una cita médica pulsando el botón + arriba</p>
+                    <div style="font-size: 56px; margin-bottom: 16px;">🩺</div>
+                    <h3 style="font-size: 18px;">No tienes citas</h3>
+                    <p style="font-size: 14px; margin-top: 6px;">Programa una cita médica pulsando el botón + arriba</p>
                 </div>
             `;
             return;
@@ -304,11 +373,31 @@
                         <span>⏰ ${cita.hora}</span>
                     </div>
                 </div>
-                <button class="delete-cita-btn" onclick="deleteCita(${cita.id})">🗑️</button>
+                <div class="action-btns">
+                    <button class="edit-cita-btn" onclick="editCita(${cita.id})" title="Editar">✏️</button>
+                    <button class="delete-cita-btn" onclick="deleteCita(${cita.id})" title="Eliminar">🗑️</button>
+                </div>
             `;
             citasList.appendChild(card);
         });
     }
+
+    // Edit appointment handler
+    window.editCita = function(id) {
+        const citas = JSON.parse(localStorage.getItem("citas")) || [];
+        const cita = citas.find(c => c.id === id);
+        if (!cita) return;
+
+        editingCitaId = id;
+        document.getElementById("newCitaDoctor").value = cita.doctor;
+        document.getElementById("newCitaEspecialidad").value = cita.especialidad;
+        document.getElementById("newCitaFecha").value = cita.fecha;
+        document.getElementById("newCitaHora").value = cita.hora;
+
+        modalTitle.innerText = "Editar Cita Médica";
+        submitBtn.innerText = "Guardar Cambios";
+        modal.style.display = "flex";
+    };
 
     // Delete appointment
     window.deleteCita = function(id) {
@@ -318,7 +407,7 @@
         loadCitas();
     };
 
-    // Add appointment form submission
+    // Add / Edit appointment form submission
     document.getElementById("addCitaForm").addEventListener("submit", function(e) {
         e.preventDefault();
         const doctor = document.getElementById("newCitaDoctor").value.trim();
@@ -326,22 +415,37 @@
         const fecha = document.getElementById("newCitaFecha").value;
         const hora = document.getElementById("newCitaHora").value;
 
-        const citas = JSON.parse(localStorage.getItem("citas")) || [];
-        const newCita = {
-            id: Date.now(),
-            doctor: doctor.startsWith("Dr.") || doctor.startsWith("Dra.") ? doctor : "Dr. " + doctor,
-            especialidad,
-            fecha,
-            hora
-        };
+        let citas = JSON.parse(localStorage.getItem("citas")) || [];
+        const formattedDoctor = doctor.startsWith("Dr.") || doctor.startsWith("Dra.") ? doctor : "Dr. " + doctor;
 
-        citas.push(newCita);
+        if (editingCitaId) {
+            // Edit existing appointment
+            citas = citas.map(c => {
+                if (c.id === editingCitaId) {
+                    return { ...c, doctor: formattedDoctor, especialidad, fecha, hora };
+                }
+                return c;
+            });
+        } else {
+            // Create new appointment
+            const newCita = {
+                id: Date.now(),
+                doctor: formattedDoctor,
+                especialidad,
+                fecha,
+                hora
+            };
+            citas.push(newCita);
+        }
+
         localStorage.setItem("citas", JSON.stringify(citas));
         
-        // Reset and close
+        // Reset, close and notify
         document.getElementById("addCitaForm").reset();
         modal.style.display = "none";
+        editingCitaId = null;
         loadCitas();
+        showToast("Se guardó exitosamente");
     });
 
     // Initial load

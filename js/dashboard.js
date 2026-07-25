@@ -90,3 +90,28 @@ document.getElementById("cerrarSesion").addEventListener("click", () => {
     localStorage.removeItem("usuarioActivo");
     window.location.href = "index.html";
 });
+
+// Hamburger Menu Control
+const hamburgerBtn = document.getElementById("hamburgerBtn");
+const closeMenuBtn = document.getElementById("closeMenuBtn");
+const menuOverlay = document.getElementById("menuOverlay");
+
+if (hamburgerBtn && menuOverlay) {
+    hamburgerBtn.addEventListener("click", () => {
+        menuOverlay.classList.add("active");
+    });
+}
+
+if (closeMenuBtn && menuOverlay) {
+    closeMenuBtn.addEventListener("click", () => {
+        menuOverlay.classList.remove("active");
+    });
+}
+
+if (menuOverlay) {
+    menuOverlay.addEventListener("click", (e) => {
+        if (e.target === menuOverlay) {
+            menuOverlay.classList.remove("active");
+        }
+    });
+}

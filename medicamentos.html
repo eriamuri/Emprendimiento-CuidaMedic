@@ -4,8 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Medicamentos - CuidaMed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/app-fast.js" defer></script>
     <style>
         .med-header {
             display: flex;
@@ -15,7 +19,7 @@
             margin-bottom: 20px;
         }
         .med-header h2 {
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 800;
             letter-spacing: -0.5px;
         }
@@ -23,11 +27,11 @@
             background: var(--primary);
             color: white;
             border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            font-size: 20px;
-            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 22px;
+            font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -42,16 +46,18 @@
         .med-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
             flex: 1;
             overflow-y: auto;
             padding-bottom: 20px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(13, 148, 136, 0.4) transparent;
         }
         .med-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
-            padding: 16px;
+            padding: 18px;
             display: flex;
             align-items: center;
             gap: 16px;
@@ -71,18 +77,19 @@
             color: var(--text-muted);
         }
         .med-checkbox {
-            width: 24px;
-            height: 24px;
-            border-radius: 6px;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
             border: 2px solid var(--primary-light);
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 14px;
+            font-size: 16px;
             color: white;
             transition: var(--transition);
             user-select: none;
+            flex-shrink: 0;
         }
         .med-checkbox.checked {
             background: var(--primary);
@@ -90,30 +97,44 @@
         }
         .med-info {
             flex: 1;
+            cursor: pointer;
         }
         .med-name {
-            font-size: 16px;
-            font-weight: 700;
+            font-size: 17px;
+            font-weight: 800;
             color: var(--text-main);
         }
         .med-meta {
-            font-size: 12px;
+            font-size: 13px;
             color: var(--text-muted);
-            margin-top: 2px;
+            margin-top: 4px;
             display: flex;
-            gap: 8px;
+            gap: 12px;
+            font-weight: 600;
         }
-        .delete-med-btn {
+        .action-btns {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .edit-med-btn, .delete-med-btn {
             background: transparent;
             border: none;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 18px;
             opacity: 0.4;
             transition: var(--transition);
+            padding: 4px;
+        }
+        .edit-med-btn:hover {
+            opacity: 1;
+            color: var(--primary);
+            transform: scale(1.1);
         }
         .delete-med-btn:hover {
             opacity: 1;
             color: var(--accent-red);
+            transform: scale(1.1);
         }
         /* Modal Style */
         .modal {
@@ -149,13 +170,13 @@
             margin-bottom: 20px;
         }
         .modal-header h3 {
-            font-size: 18px;
+            font-size: 20px;
             font-weight: 800;
         }
         .close-modal-btn {
             background: none;
             border: none;
-            font-size: 20px;
+            font-size: 22px;
             cursor: pointer;
             color: var(--text-muted);
         }
@@ -163,6 +184,32 @@
             display: flex;
             flex-direction: column;
             gap: 16px;
+        }
+        /* Toast Confirmation Notification */
+        .toast-notification {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: #059669;
+            color: #ffffff;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toast-notification.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
         }
     </style>
 </head>
@@ -177,6 +224,12 @@
             <span>🛜</span>
             <span>100% 🔋</span>
         </div>
+    </div>
+
+    <!-- Success Confirmation Toast -->
+    <div class="toast-notification" id="toastNotification">
+        <span class="toast-icon">✅</span>
+        <span class="toast-msg" id="toastMsg">Se guardó exitosamente</span>
     </div>
 
     <!-- Main Content -->
@@ -204,7 +257,7 @@
             <span class="nav-label">Dosis</span>
         </a>
         <a href="citas.html" class="nav-item">
-            <span class="nav-icon">📅</span>
+            <span class="nav-icon">🩺</span>
             <span class="nav-label">Citas</span>
         </a>
         <a href="alertas.html" class="nav-item">
@@ -213,11 +266,11 @@
         </a>
     </nav>
 
-    <!-- Bottom sheet modal for adding medication -->
+    <!-- Bottom sheet modal for adding/editing medication -->
     <div class="modal" id="addModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>Nuevo Medicamento</h3>
+                <h3 id="modalTitle">Nuevo Medicamento</h3>
                 <button class="close-modal-btn" id="closeAddModal">✕</button>
             </div>
             
@@ -234,7 +287,7 @@
                     <span class="input-icon">⏰</span>
                     <input type="time" id="newMedHora" required>
                 </div>
-                <button type="submit" class="btn-primary">Guardar Medicamento</button>
+                <button type="submit" id="submitBtn" class="btn-primary">Guardar Medicamento</button>
             </form>
         </div>
     </div>
@@ -244,26 +297,43 @@
 </div>
 
 <script>
-    // Live Clock Update
-    function updateClock() {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, '0');
-        const minutes = String(now.getMinutes()).padStart(2, '0');
-        document.getElementById('status-time').textContent = `${hours}:${minutes}`;
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-
     // Auth verification
     const usuario = JSON.parse(localStorage.getItem("usuarioActivo"));
     if(!usuario){
         window.location.href="index.html";
     }
 
+    let editingMedId = null;
+
+    // Toast Notification helper
+    function showToast(msg = "Se guardó exitosamente") {
+        const toast = document.getElementById("toastNotification");
+        const toastMsg = document.getElementById("toastMsg");
+        if (!toast) return;
+        toastMsg.innerText = msg;
+        toast.classList.add("show");
+        setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2500);
+    }
+
     // Modal Control
     const modal = document.getElementById("addModal");
-    document.getElementById("openAddModal").addEventListener("click", () => modal.style.display = "flex");
-    document.getElementById("closeAddModal").addEventListener("click", () => modal.style.display = "none");
+    const modalTitle = document.getElementById("modalTitle");
+    const submitBtn = document.getElementById("submitBtn");
+
+    document.getElementById("openAddModal").addEventListener("click", () => {
+        editingMedId = null;
+        modalTitle.innerText = "Nuevo Medicamento";
+        submitBtn.innerText = "Guardar Medicamento";
+        document.getElementById("addMedForm").reset();
+        modal.style.display = "flex";
+    });
+
+    document.getElementById("closeAddModal").addEventListener("click", () => {
+        modal.style.display = "none";
+        editingMedId = null;
+    });
     
     // Load & Render medications
     function loadMedicamentos() {
@@ -297,11 +367,30 @@
                         <span>⏰ ${med.hora}</span>
                     </div>
                 </div>
-                <button class="delete-med-btn" onclick="deleteMed(${med.id})">🗑️</button>
+                <div class="action-btns">
+                    <button class="edit-med-btn" onclick="editMed(${med.id})" title="Editar">✏️</button>
+                    <button class="delete-med-btn" onclick="deleteMed(${med.id})" title="Eliminar">🗑️</button>
+                </div>
             `;
             medList.appendChild(card);
         });
     }
+
+    // Edit medication handler
+    window.editMed = function(id) {
+        const meds = JSON.parse(localStorage.getItem("medicamentos")) || [];
+        const med = meds.find(m => m.id === id);
+        if (!med) return;
+
+        editingMedId = id;
+        document.getElementById("newMedNombre").value = med.nombre;
+        document.getElementById("newMedDosis").value = med.dosis;
+        document.getElementById("newMedHora").value = med.hora;
+
+        modalTitle.innerText = "Editar Medicamento";
+        submitBtn.innerText = "Guardar Cambios";
+        modal.style.display = "flex";
+    };
 
     // Toggle Medication taken status
     window.toggleMedState = function(id) {
@@ -324,29 +413,43 @@
         loadMedicamentos();
     };
 
-    // Add Medication form
+    // Add / Edit Medication form handler
     document.getElementById("addMedForm").addEventListener("submit", function(e) {
         e.preventDefault();
         const nombre = document.getElementById("newMedNombre").value.trim();
         const dosis = document.getElementById("newMedDosis").value.trim();
         const hora = document.getElementById("newMedHora").value;
 
-        const meds = JSON.parse(localStorage.getItem("medicamentos")) || [];
-        const newMed = {
-            id: Date.now(),
-            nombre,
-            dosis,
-            hora,
-            tomado: false
-        };
+        let meds = JSON.parse(localStorage.getItem("medicamentos")) || [];
 
-        meds.push(newMed);
+        if (editingMedId) {
+            // Edit existing medication
+            meds = meds.map(m => {
+                if (m.id === editingMedId) {
+                    return { ...m, nombre, dosis, hora };
+                }
+                return m;
+            });
+        } else {
+            // Create new medication
+            const newMed = {
+                id: Date.now(),
+                nombre,
+                dosis,
+                hora,
+                tomado: false
+            };
+            meds.push(newMed);
+        }
+
         localStorage.setItem("medicamentos", JSON.stringify(meds));
         
-        // Reset and close
+        // Reset, close and notify
         document.getElementById("addMedForm").reset();
         modal.style.display = "none";
+        editingMedId = null;
         loadMedicamentos();
+        showToast("Se guardó exitosamente");
     });
 
     // Initial render

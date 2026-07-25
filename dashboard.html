@@ -4,8 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - CuidaMed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/app-fast.js" defer></script>
 </head>
 <body>
 
@@ -30,81 +34,127 @@
                     <span id="fecha">Cargando fecha...</span>
                 </div>
             </div>
-            <button id="cerrarSesion" class="logout-btn" title="Cerrar Sesión">
-                <span>🚪</span>
-            </button>
+            <div class="header-actions">
+                <button id="hamburgerBtn" class="hamburger-btn" title="Menú Principal">
+                    <span>☰</span>
+                </button>
+                <button id="cerrarSesion" class="logout-btn" title="Cerrar Sesión">
+                    <span>🚪</span>
+                </button>
+            </div>
         </header>
 
-        <!-- Dynamic Summary Card -->
+        <!-- Dynamic Summary Card (Resumen de Hoy) -->
         <section class="resumen">
             <div class="section-title">
-                <h3>Resumen del día</h3>
+                <h3>Resumen de Hoy</h3>
                 <span class="pulse-indicator"></span>
             </div>
             
             <div class="cardResumen">
-                <div class="resumen-item">
+                <a href="medicamentos.html" class="resumen-item clickable-resumen" title="Ver Medicamentos">
                     <div class="resumen-icon pill-icon">💊</div>
                     <div class="resumen-details">
                         <h4>Medicamentos</h4>
                         <p>Pendientes hoy</p>
                     </div>
                     <span class="resumen-badge badge-teal" id="medPendientesCount">3</span>
-                </div>
+                    <span class="resumen-arrow">❯</span>
+                </a>
                 
-                <div class="resumen-item">
-                    <div class="resumen-icon calendar-icon">📅</div>
+                <a href="citas.html" class="resumen-item clickable-resumen" title="Ver Citas Médicas">
+                    <div class="resumen-icon calendar-icon">🩺</div>
                     <div class="resumen-details">
                         <h4>Próxima Cita</h4>
                         <p id="proxCitaFecha">15 de Julio</p>
                     </div>
                     <span class="resumen-text" id="proxCitaTime">10:30</span>
-                </div>
+                    <span class="resumen-arrow">❯</span>
+                </a>
                 
-                <div class="resumen-item">
+                <a href="alertas.html" class="resumen-item clickable-resumen" title="Ver Alertas">
                     <div class="resumen-icon alert-icon">🔔</div>
                     <div class="resumen-details">
                         <h4>Alertas activas</h4>
                         <p>Atención requerida</p>
                     </div>
                     <span class="resumen-badge badge-rose" id="alertasCount">2</span>
-                </div>
+                    <span class="resumen-arrow">❯</span>
+                </a>
             </div>
         </section>
 
-        <!-- Grid Options Menu -->
+        <!-- Quick Access Menu (Medicamentos, Alertas, Progreso) -->
         <section class="menu-section">
             <h3>Accesos Rápidos</h3>
             <div class="menu-grid">
                 <a href="medicamentos.html" class="menu-card card-teal">
                     <div class="card-bg-glow"></div>
-                    <div class="card-icon">💊</div>
+                    <div class="card-header-row">
+                        <div class="card-icon">💊</div>
+                        <span class="card-badge">Dosis</span>
+                    </div>
                     <h4>Medicamentos</h4>
                     <p>Horarios y dosis</p>
                 </a>
                 
-                <a href="citas.html" class="menu-card card-blue">
+                <a href="alertas.html" class="menu-card card-red">
                     <div class="card-bg-glow"></div>
-                    <div class="card-icon">📅</div>
-                    <h4>Citas Médicas</h4>
-                    <p>Agenda médica</p>
+                    <div class="card-header-row">
+                        <div class="card-icon">🔔</div>
+                        <span class="card-badge badge-red-subtle">Avisos</span>
+                    </div>
+                    <h4>Alertas</h4>
+                    <p>Notificaciones y salud</p>
                 </a>
                 
-                <a href="calendario.html" class="menu-card card-orange">
-                    <div class="card-bg-glow"></div>
-                    <div class="card-icon">📆</div>
-                    <h4>Calendario</h4>
-                    <p>Vista mensual</p>
-                </a>
-                
-                <a href="estadisticas.html" class="menu-card card-green">
+                <a href="estadisticas.html" class="menu-card card-green full-width-card">
                     <div class="card-bg-glow"></div>
                     <div class="card-icon">📊</div>
-                    <h4>Estadísticas</h4>
-                    <p>Monitoreo de salud</p>
+                    <div class="full-width-info">
+                        <h4>Progreso</h4>
+                        <p>Monitoreo de salud y signos vitales</p>
+                    </div>
+                    <span class="card-badge badge-green-subtle">Salud</span>
                 </a>
             </div>
         </section>
+    </div>
+
+    <!-- Hamburger Menu Drawer Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <div class="menu-drawer">
+            <div class="menu-drawer-header">
+                <h3>Menú Principal</h3>
+                <button class="close-menu-btn" id="closeMenuBtn">✕</button>
+            </div>
+            <nav class="drawer-nav">
+                <a href="citas.html" class="drawer-item">
+                    <span class="drawer-icon">🩺</span>
+                    <div class="drawer-text">
+                        <span class="drawer-title">Citas Médicas</span>
+                        <span class="drawer-desc">Agenda y consultas médicas</span>
+                    </div>
+                    <span class="drawer-arrow">❯</span>
+                </a>
+                <a href="calendario.html" class="drawer-item">
+                    <span class="drawer-icon">📆</span>
+                    <div class="drawer-text">
+                        <span class="drawer-title">Calendario</span>
+                        <span class="drawer-desc">Vista mensual de eventos</span>
+                    </div>
+                    <span class="drawer-arrow">❯</span>
+                </a>
+                <a href="notas.html" class="drawer-item">
+                    <span class="drawer-icon">📝</span>
+                    <div class="drawer-text">
+                        <span class="drawer-title">Notas</span>
+                        <span class="drawer-desc">Apuntes y recordatorios</span>
+                    </div>
+                    <span class="drawer-arrow">❯</span>
+                </a>
+            </nav>
+        </div>
     </div>
 
     <!-- Bottom Navigation Bar Mockup -->
@@ -118,7 +168,7 @@
             <span class="nav-label">Dosis</span>
         </a>
         <a href="citas.html" class="nav-item">
-            <span class="nav-icon">📅</span>
+            <span class="nav-icon">🩺</span>
             <span class="nav-label">Citas</span>
         </a>
         <a href="alertas.html" class="nav-item">
@@ -132,16 +182,5 @@
 </div>
 
 <script src="js/dashboard.js"></script>
-<script>
-    // Live Clock Update
-    function updateClock() {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, '0');
-        const minutes = String(now.getMinutes()).padStart(2, '0');
-        document.getElementById('status-time').textContent = `${hours}:${minutes}`;
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-</script>
 </body>
 </html>

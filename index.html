@@ -4,8 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CuidaMed - Iniciar Sesión</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="stylesheet" href="css/login.css">
+    <script src="js/app-fast.js" defer></script>
 </head>
 <body>
 
@@ -22,7 +26,9 @@
 
     <div class="app-content fade-in">
         <div class="logo-container">
-            <div class="cruz">+</div>
+            <div class="logo-img-wrapper">
+                <img src="sources/logo_medi.jpeg" alt="CuidaMed Logo" class="logo-img">
+            </div>
             <h1>CuidaMed</h1>
             <p class="tagline">Tu salud en buenas manos</p>
         </div>
@@ -69,16 +75,5 @@
 </div>
 
 <script src="js/login.js"></script>
-<script>
-    // Live Clock Update
-    function updateClock() {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, '0');
-        const minutes = String(now.getMinutes()).padStart(2, '0');
-        document.getElementById('status-time').textContent = `${hours}:${minutes}`;
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-</script>
 </body>
 </html>

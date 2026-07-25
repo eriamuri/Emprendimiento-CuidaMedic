@@ -4,8 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estadísticas - CuidaMed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/app-fast.js" defer></script>
     <style>
         .stats-header {
             display: flex;
@@ -15,21 +19,123 @@
             margin-bottom: 20px;
         }
         .stats-header h2 {
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 800;
             letter-spacing: -0.5px;
         }
+        /* Treatment Progress Card */
+        .progress-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 20px;
+        }
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+        .progress-header h3 {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .progress-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+        .percentage-badge {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            font-size: 18px;
+            font-weight: 800;
+            padding: 6px 14px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+        }
+        .progress-bar-container {
+            width: 100%;
+            height: 12px;
+            background: var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            border-radius: 10px;
+            transition: width 0.6s ease;
+        }
+        .progress-stats-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .status-pill {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background: var(--primary-bg);
+            color: var(--primary);
+        }
+        .status-pill.warning {
+            background: var(--accent-orange-bg);
+            color: var(--accent-orange);
+        }
+        .med-breakdown-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-app);
+            font-size: 13px;
+            border: 1px solid var(--border-color);
+        }
+        .breakdown-name {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .breakdown-status {
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .status-taken {
+            color: var(--primary);
+        }
+        .status-pending {
+            color: var(--accent-orange);
+        }
+
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
+            gap: 16px;
             margin-bottom: 20px;
         }
         .stat-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
-            padding: 16px;
+            padding: 18px 14px;
             box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
@@ -37,10 +143,10 @@
             text-align: center;
         }
         .stat-icon {
-            font-size: 24px;
-            margin-bottom: 8px;
-            width: 44px;
-            height: 44px;
+            font-size: 26px;
+            margin-bottom: 10px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -52,15 +158,15 @@
         .icon-sleep { background: #faf5ff; color: #a855f7; }
 
         .stat-val {
-            font-size: 18px;
+            font-size: 20px;
             font-weight: 800;
             color: var(--text-main);
             margin-top: 4px;
         }
         .stat-label {
-            font-size: 11px;
+            font-size: 12px;
             color: var(--text-muted);
-            font-weight: 500;
+            font-weight: 600;
             margin-top: 2px;
         }
         .chart-container {
@@ -72,7 +178,7 @@
             margin-bottom: 20px;
         }
         .chart-container h3 {
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 800;
             margin-bottom: 16px;
         }
@@ -81,7 +187,7 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            height: 120px;
+            height: 130px;
             padding-top: 10px;
             border-bottom: 2px solid var(--border-color);
             margin-bottom: 8px;
@@ -93,17 +199,17 @@
             flex: 1;
         }
         .chart-bar {
-            width: 16px;
+            width: 18px;
             background: linear-gradient(180deg, var(--primary-light), var(--primary));
-            border-top-left-radius: 4px;
-            border-top-right-radius: 4px;
+            border-top-left-radius: 6px;
+            border-top-right-radius: 6px;
             transition: height 0.6s ease;
             height: 0; /* Animated */
         }
         .bar-label {
-            font-size: 10px;
+            font-size: 11px;
             color: var(--text-muted);
-            font-weight: 600;
+            font-weight: 700;
             margin-top: 6px;
         }
         .input-vitals-form {
@@ -115,23 +221,23 @@
             margin-bottom: 10px;
         }
         .input-vitals-form h3 {
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 800;
             margin-bottom: 16px;
         }
         .vital-slider-group {
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
         .vital-slider-group label {
             display: flex;
             justify-content: space-between;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             margin-bottom: 6px;
         }
         .vital-slider-group input[type="range"] {
             width: 100%;
-            height: 6px;
+            height: 8px;
             background: var(--border-color);
             border-radius: 5px;
             outline: none;
@@ -156,7 +262,33 @@
     <div class="app-content fade-in">
         <div class="stats-header">
             <a href="dashboard.html" class="back-btn">⬅️</a>
-            <h2>Estadísticas</h2>
+            <h2>Progreso del Paciente</h2>
+        </div>
+
+        <!-- Treatment Progress & Compliance Card -->
+        <div class="progress-card">
+            <div class="progress-header">
+                <div>
+                    <h3>Cumplimiento del Tratamiento</h3>
+                    <p class="progress-subtitle">Avance diario en la toma de medicamentos</p>
+                </div>
+                <div class="percentage-badge" id="compliancePercent">100%</div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+            </div>
+
+            <div class="progress-stats-row">
+                <span id="medProgressText">0 de 0 tomas completadas hoy</span>
+                <span id="treatmentStatusBadge" class="status-pill">Al día</span>
+            </div>
+
+            <!-- Medication breakdown mini list -->
+            <div class="med-breakdown-list" id="medBreakdownList">
+                <!-- Dynamic list of meds with taken status -->
+            </div>
         </div>
 
         <!-- 2x2 Stats Cards -->
@@ -168,7 +300,7 @@
             </div>
             
             <div class="stat-card">
-                <div class="stat-icon icon-blood">🩺</div>
+                <div class="stat-icon icon-blood">📈</div>
                 <div class="stat-val" id="valBlood">120/80</div>
                 <div class="stat-label">Presión Art.</div>
             </div>
@@ -253,7 +385,7 @@
             <span class="nav-label">Dosis</span>
         </a>
         <a href="citas.html" class="nav-item">
-            <span class="nav-icon">📅</span>
+            <span class="nav-icon">🩺</span>
             <span class="nav-label">Citas</span>
         </a>
         <a href="alertas.html" class="nav-item">
@@ -267,16 +399,6 @@
 </div>
 
 <script>
-    // Live Clock Update
-    function updateClock() {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, '0');
-        const minutes = String(now.getMinutes()).padStart(2, '0');
-        document.getElementById('status-time').textContent = `${hours}:${minutes}`;
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-
     // Auth verification
     const usuario = JSON.parse(localStorage.getItem("usuarioActivo"));
     if(!usuario){
@@ -315,7 +437,59 @@
         document.getElementById("valBlood").innerText = vitals.blood;
     }
 
+    // Treatment Progress & Medication Compliance Calculator
+    function renderTreatmentProgress() {
+        const meds = JSON.parse(localStorage.getItem("medicamentos")) || [];
+        const totalMeds = meds.length;
+        const takenMeds = meds.filter(m => m.tomado).length;
+        
+        const percentage = totalMeds > 0 ? Math.round((takenMeds / totalMeds) * 100) : 100;
+
+        // Update DOM elements
+        document.getElementById("compliancePercent").innerText = `${percentage}%`;
+        document.getElementById("progressBarFill").style.width = `${percentage}%`;
+        document.getElementById("medProgressText").innerText = `${takenMeds} de ${totalMeds} tomas completadas hoy`;
+
+        const statusBadge = document.getElementById("treatmentStatusBadge");
+        if (percentage === 100) {
+            statusBadge.innerText = "¡Excelente!";
+            statusBadge.className = "status-pill";
+        } else if (percentage >= 50) {
+            statusBadge.innerText = "En progreso";
+            statusBadge.className = "status-pill warning";
+        } else {
+            statusBadge.innerText = "Pendiente";
+            statusBadge.className = "status-pill warning";
+        }
+
+        // Render medication breakdown list
+        const breakdownList = document.getElementById("medBreakdownList");
+        breakdownList.innerHTML = "";
+
+        if (totalMeds === 0) {
+            breakdownList.innerHTML = `
+                <div style="font-size: 12px; color: var(--text-muted); text-align: center; padding: 6px;">
+                    No hay medicamentos registrados hoy.
+                </div>
+            `;
+            return;
+        }
+
+        meds.forEach(med => {
+            const item = document.createElement("div");
+            item.className = "breakdown-item";
+            item.innerHTML = `
+                <div class="breakdown-name">💊 ${med.nombre} (${med.dosis})</div>
+                <div class="breakdown-status ${med.tomado ? 'status-taken' : 'status-pending'}">
+                    ${med.tomado ? '✅ Tomado' : '⏳ Pendiente'}
+                </div>
+            `;
+            breakdownList.appendChild(item);
+        });
+    }
+
     updateUIValues();
+    renderTreatmentProgress();
 
     // Event listeners for ranges
     inputHeart.addEventListener("input", (e) => {

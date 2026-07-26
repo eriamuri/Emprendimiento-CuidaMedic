@@ -24,10 +24,15 @@
             font-weight: 800;
             letter-spacing: -0.5px;
         }
+        .alerts-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
         .clear-all-btn {
             background: none;
             border: none;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
             color: var(--accent-red);
             cursor: pointer;
@@ -36,24 +41,160 @@
         .clear-all-btn:hover {
             opacity: 0.8;
         }
-        .alerts-list {
+
+        .alertas-main-container {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 20px;
             flex: 1;
             overflow-y: auto;
             padding-bottom: 20px;
             scrollbar-width: thin;
             scrollbar-color: rgba(244, 63, 94, 0.4) transparent;
         }
+
+        /* Sección Opciones del Día */
+        .daily-options-section {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+        .section-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .section-header-row h3 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .daily-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .daily-option-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .daily-option-card:hover {
+            border-color: rgba(244, 63, 94, 0.25);
+            box-shadow: var(--shadow-md);
+        }
+        .daily-option-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .option-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+        .icon-med {
+            background: var(--primary-bg);
+            color: var(--primary);
+        }
+        .icon-cita {
+            background: var(--accent-blue-bg);
+            color: var(--accent-blue);
+        }
+        .option-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .option-name {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+        .option-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px;
+        }
+        .option-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: var(--bg-app);
+            padding: 3px 8px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .send-alert-btn {
+            width: 100%;
+            background: #fff1f2;
+            color: var(--accent-red);
+            border: 1px solid rgba(244, 63, 94, 0.2);
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: 0 2px 6px rgba(244, 63, 94, 0.06);
+        }
+        .send-alert-btn:hover, .send-alert-btn:active {
+            background: var(--accent-red);
+            color: #ffffff;
+            border-color: var(--accent-red);
+            box-shadow: 0 4px 14px rgba(244, 63, 94, 0.35);
+            transform: translateY(-1px);
+        }
+        .send-alert-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 0 6px 16px rgba(244, 63, 94, 0.35);
+        }
+        .send-alert-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Active Alerts Section */
+        .alerts-history-section h3 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+        .alerts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
         .alert-item-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
-            padding: 18px;
+            padding: 16px;
             display: flex;
             align-items: flex-start;
-            gap: 16px;
+            gap: 14px;
             box-shadow: var(--shadow-sm);
             transition: var(--transition);
             position: relative;
@@ -68,16 +209,16 @@
             border-radius: 50%;
             background: var(--accent-red);
             position: absolute;
-            top: 18px;
-            right: 18px;
+            top: 16px;
+            right: 16px;
         }
         .alert-item-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
             background: var(--accent-red-bg);
             color: var(--accent-red);
-            font-size: 24px;
+            font-size: 22px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -111,6 +252,79 @@
             opacity: 1;
             color: var(--accent-red);
         }
+
+        /* Mini-Recuadro Popup Modal ("Alerta enviada") */
+        .mini-recuadro-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.35);
+            backdrop-filter: blur(4px);
+            z-index: 1500;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.25s ease-out;
+        }
+        .mini-recuadro-box {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            width: 100%;
+            max-width: 320px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            border: 2px solid var(--accent-red-bg);
+            text-align: center;
+            transform: scale(0.9);
+            animation: popUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes popUp {
+            to { transform: scale(1); }
+        }
+        .mini-recuadro-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--accent-red-bg);
+            color: var(--accent-red);
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px auto;
+            box-shadow: 0 6px 16px rgba(244, 63, 94, 0.2);
+        }
+        .mini-recuadro-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+        .mini-recuadro-msg {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 18px;
+        }
+        .mini-recuadro-ok-btn {
+            width: 100%;
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .mini-recuadro-ok-btn:hover {
+            opacity: 0.9;
+        }
     </style>
 </head>
 <body>
@@ -131,12 +345,86 @@
         <div class="alerts-header">
             <a href="dashboard.html" class="back-btn">⬅️</a>
             <h2>Alertas</h2>
-            <button class="clear-all-btn" id="clearAllBtn">Limpiar todo</button>
+            <div class="alerts-header-actions">
+                <button class="clear-all-btn" id="clearAllBtn">Limpiar todo</button>
+                <button id="hamburgerBtn" class="hamburger-btn" title="Menú Principal">
+                    <span>☰</span>
+                </button>
+            </div>
         </div>
 
-        <!-- Scrollable Notifications -->
-        <div class="alerts-list" id="alertsList">
-            <!-- Dynamic alerts go here -->
+        <div class="alertas-main-container">
+            <!-- Daily Options Section for Medicines & Appointments -->
+            <div class="daily-options-section">
+                <div class="section-header-row">
+                    <h3>📢 Mandar Alertas del Día</h3>
+                </div>
+                <div class="daily-items-list" id="dailyItemsList">
+                    <!-- Dynamic daily options (Medicines and Citas) go here -->
+                </div>
+            </div>
+
+            <!-- Alerts List History Section -->
+            <div class="alerts-history-section">
+                <h3>Historial de Alertas</h3>
+                <div class="alerts-list" id="alertsList">
+                    <!-- Dynamic alerts go here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mini Recuadro Notification Popup ("Alerta enviada") -->
+    <div class="mini-recuadro-overlay" id="miniRecuadroOverlay">
+        <div class="mini-recuadro-box">
+            <div class="mini-recuadro-icon">🔔</div>
+            <div class="mini-recuadro-title">Alerta enviada</div>
+            <div class="mini-recuadro-msg" id="miniRecuadroText">Se ha notificado exitosamente la opción seleccionada.</div>
+            <button class="mini-recuadro-ok-btn" id="closeMiniRecuadroBtn">Aceptar</button>
+        </div>
+    </div>
+
+    <!-- Hamburger Menu Drawer Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <div class="menu-drawer">
+            <div class="menu-drawer-header">
+                <h3>Menú Principal</h3>
+                <button class="close-menu-btn" id="closeMenuBtn">✕</button>
+            </div>
+            <nav class="drawer-nav">
+                <a href="paciente.html" class="drawer-item">
+                    <span class="drawer-icon">👤</span>
+                    <div class="drawer-text">
+                        <span class="drawer-title">Paciente</span>
+                        <span class="drawer-desc">QR, enlace y escáner</span>
+                    </div>
+                    <span class="drawer-arrow">❯</span>
+                </a>
+                <a href="citas.html" class="drawer-item">
+                    <span class="drawer-icon">🩺</span>
+                    <div class="drawer-text">
+                        <span class="drawer-title">Citas Médicas</span>
+                        <span class="drawer-desc">Agenda y consultas médicas</span>
+                    </div>
+                    <span class="drawer-arrow">❯</span>
+                </a>
+                <a href="calendario.html" class="drawer-item">
+                    <span class="drawer-icon">📆</span>
+                    <div class="drawer-text">
+                        <span class="drawer-title">Calendario</span>
+                        <span class="drawer-desc">Vista mensual de eventos</span>
+                    </div>
+                    <span class="drawer-arrow">❯</span>
+                </a>
+                <a href="notas.html" class="drawer-item">
+                    <span class="drawer-icon">📝</span>
+                    <div class="drawer-text">
+                        <span class="drawer-title">Notas</span>
+                        <span class="drawer-desc">Apuntes y recordatorios</span>
+                    </div>
+                    <span class="drawer-arrow">❯</span>
+                </a>
+            </nav>
         </div>
     </div>
 
@@ -171,7 +459,107 @@
         window.location.href="index.html";
     }
 
-    // Load & Render alerts
+    // Mini-recuadro ("Alerta enviada") control
+    const miniRecuadroOverlay = document.getElementById("miniRecuadroOverlay");
+    const closeMiniRecuadroBtn = document.getElementById("closeMiniRecuadroBtn");
+
+    function showAlertaEnviada(detailText) {
+        document.getElementById("miniRecuadroText").innerText = detailText || "Se ha enviado la alerta a tu cuidador correctamente.";
+        miniRecuadroOverlay.style.display = "flex";
+    }
+
+    closeMiniRecuadroBtn.addEventListener("click", () => {
+        miniRecuadroOverlay.style.display = "none";
+    });
+
+    miniRecuadroOverlay.addEventListener("click", (e) => {
+        if (e.target === miniRecuadroOverlay) {
+            miniRecuadroOverlay.style.display = "none";
+        }
+    });
+
+    // Load & Render Daily Options (Medicines & Citas)
+    function loadDailyOptions() {
+        const meds = JSON.parse(localStorage.getItem("medicamentos")) || [];
+        const citas = JSON.parse(localStorage.getItem("citas")) || [];
+        const container = document.getElementById("dailyItemsList");
+        container.innerHTML = "";
+
+        if (meds.length === 0 && citas.length === 0) {
+            container.innerHTML = `
+                <div style="text-align: center; padding: 16px; color: var(--text-muted); font-size: 13px;">
+                    No hay medicinas ni citas agendadas para hoy.
+                </div>
+            `;
+            return;
+        }
+
+        // Render Medicines
+        meds.forEach(med => {
+            const card = document.createElement("div");
+            card.className = "daily-option-card";
+            card.innerHTML = `
+                <div class="daily-option-top">
+                    <div class="option-icon-box icon-med">💊</div>
+                    <div class="option-info">
+                        <div class="option-name">${med.nombre}</div>
+                        <div class="option-tags">
+                            <span class="option-tag">⚖️ ${med.dosis}</span>
+                            <span class="option-tag">⏰ ${med.hora}</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="send-alert-btn" onclick="triggerMandarAlerta('Medicamento: ${med.nombre}')">
+                    <span>🔔</span> Mandar alerta
+                </button>
+            `;
+            container.appendChild(card);
+        });
+
+        // Render Citas
+        citas.forEach(cita => {
+            const card = document.createElement("div");
+            card.className = "daily-option-card";
+            card.innerHTML = `
+                <div class="daily-option-top">
+                    <div class="option-icon-box icon-cita">🩺</div>
+                    <div class="option-info">
+                        <div class="option-name">${cita.doctor}</div>
+                        <div class="option-tags">
+                            <span class="option-tag">🏥 ${cita.especialidad}</span>
+                            <span class="option-tag">⏰ ${cita.hora}</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="send-alert-btn" onclick="triggerMandarAlerta('Cita médica: ${cita.doctor}')">
+                    <span>🔔</span> Mandar alerta
+                </button>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    // Trigger Mandar Alerta
+    window.triggerMandarAlerta = function(itemLabel) {
+        // Create new alert item in localStorage
+        const alerts = JSON.parse(localStorage.getItem("alertas")) || [];
+        const newAlert = {
+            id: Date.now(),
+            texto: `Alerta enviada: Recordatorio de ${itemLabel}`,
+            fecha: "Ahora mismo",
+            leida: false
+        };
+        alerts.unshift(newAlert);
+        localStorage.setItem("alertas", JSON.stringify(alerts));
+
+        // Show mini-recuadro saying "Alerta enviada"
+        showAlertaEnviada(`Alerta enviada para: ${itemLabel}`);
+
+        // Update alerts history list underneath
+        loadAlerts();
+    };
+
+    // Load & Render alerts history
     function loadAlerts() {
         const alerts = JSON.parse(localStorage.getItem("alertas")) || [];
         const alertsList = document.getElementById("alertsList");
@@ -179,10 +567,10 @@
 
         if (alerts.length === 0) {
             alertsList.innerHTML = `
-                <div style="text-align: center; margin-top: 100px; color: var(--text-muted);">
-                    <div style="font-size: 50px; margin-bottom: 16px;">🔔</div>
-                    <h3>No tienes alertas</h3>
-                    <p style="font-size: 13px; margin-top: 6px;">Todo está en orden por ahora.</p>
+                <div style="text-align: center; padding: 40px 10px; color: var(--text-muted);">
+                    <div style="font-size: 40px; margin-bottom: 10px;">🔔</div>
+                    <h4 style="font-size: 15px;">No tienes alertas en el historial</h4>
+                    <p style="font-size: 12px; margin-top: 4px;">Utiliza las opciones de arriba para enviar alertas.</p>
                 </div>
             `;
             return;
@@ -232,7 +620,33 @@
         loadAlerts();
     });
 
-    // Initial render
+    // Right Sidebar Drawer Menu Controls
+    const hamburgerBtn = document.getElementById("hamburgerBtn");
+    const closeMenuBtn = document.getElementById("closeMenuBtn");
+    const menuOverlay = document.getElementById("menuOverlay");
+
+    if (hamburgerBtn && menuOverlay) {
+        hamburgerBtn.addEventListener("click", () => {
+            menuOverlay.classList.add("active");
+        });
+    }
+
+    if (closeMenuBtn && menuOverlay) {
+        closeMenuBtn.addEventListener("click", () => {
+            menuOverlay.classList.remove("active");
+        });
+    }
+
+    if (menuOverlay) {
+        menuOverlay.addEventListener("click", (e) => {
+            if (e.target === menuOverlay) {
+                menuOverlay.classList.remove("active");
+            }
+        });
+    }
+
+    // Initial renders
+    loadDailyOptions();
     loadAlerts();
 </script>
 </body>

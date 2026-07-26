@@ -229,12 +229,61 @@
         <div class="citas-header">
             <a href="dashboard.html" class="back-btn">⬅️</a>
             <h2>Citas Médicas</h2>
-            <button class="add-cita-btn" id="openAddModal">+</button>
+            <div style="display:flex; align-items:center; gap:8px;">
+                <button class="add-cita-btn" id="openAddModal">+</button>
+                <button id="hamburgerBtn" class="hamburger-btn" title="Menú Principal">
+                    <span>☰</span>
+                </button>
+            </div>
         </div>
 
         <!-- Scrollable Appointments -->
         <div class="citas-list" id="citasList">
             <!-- Dynamic items go here -->
+        </div>
+    </div>
+
+    <!-- Hamburger Menu Drawer Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <div class="menu-drawer">
+            <div class="menu-drawer-header">
+                <h3>Menú Principal</h3>
+                <button class="close-menu-btn" id="closeMenuBtn">✕</button>
+            </div>
+            <nav class="drawer-nav">
+                <a href="paciente.html" class="drawer-item">
+                    <span class="drawer-icon">👤</span>
+                    <div class="drawer-text">
+                        <span class="drawer-title">Paciente</span>
+                        <span class="drawer-desc">QR, enlace y escáner</span>
+                    </div>
+                    <span class="drawer-arrow">❯</span>
+                </a>
+                <a href="citas.html" class="drawer-item" style="border-color: var(--accent-blue); background: var(--accent-blue-bg);">
+                    <span class="drawer-icon">🩺</span>
+                    <div class="drawer-text">
+                        <span class="drawer-title" style="color: var(--accent-blue);">Citas Médicas</span>
+                        <span class="drawer-desc">Agenda y consultas médicas</span>
+                    </div>
+                    <span class="drawer-arrow">❯</span>
+                </a>
+                <a href="calendario.html" class="drawer-item">
+                    <span class="drawer-icon">📆</span>
+                    <div class="drawer-text">
+                        <span class="drawer-title">Calendario</span>
+                        <span class="drawer-desc">Vista mensual de eventos</span>
+                    </div>
+                    <span class="drawer-arrow">❯</span>
+                </a>
+                <a href="notas.html" class="drawer-item">
+                    <span class="drawer-icon">📝</span>
+                    <div class="drawer-text">
+                        <span class="drawer-title">Notas</span>
+                        <span class="drawer-desc">Apuntes y recordatorios</span>
+                    </div>
+                    <span class="drawer-arrow">❯</span>
+                </a>
+            </nav>
         </div>
     </div>
 
@@ -448,6 +497,31 @@
         loadCitas();
         showToast("Se guardó exitosamente");
     });
+
+    // Hamburger Menu Drawer Controls
+    const hamburgerBtn = document.getElementById("hamburgerBtn");
+    const closeMenuBtn = document.getElementById("closeMenuBtn");
+    const menuOverlay = document.getElementById("menuOverlay");
+
+    if (hamburgerBtn && menuOverlay) {
+        hamburgerBtn.addEventListener("click", () => {
+            menuOverlay.classList.add("active");
+        });
+    }
+
+    if (closeMenuBtn && menuOverlay) {
+        closeMenuBtn.addEventListener("click", () => {
+            menuOverlay.classList.remove("active");
+        });
+    }
+
+    if (menuOverlay) {
+        menuOverlay.addEventListener("click", (e) => {
+            if (e.target === menuOverlay) {
+                menuOverlay.classList.remove("active");
+            }
+        });
+    }
 
     // Initial load
     loadCitas();

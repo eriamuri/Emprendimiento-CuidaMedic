@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paciente - CuidaMed</title>
+    <link rel="icon" href="sources/Scyther.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/app-fast.js" defer></script>
+    <style>
+        .paciente-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        .paciente-header h2 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .patient-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 22px 18px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .patient-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            font-size: 32px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
+            margin-bottom: 12px;
+        }
+        .patient-name {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .patient-role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 14px;
+            border-radius: 20px;
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        /* QR Code Container */
+        .qr-section {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 22px 18px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .qr-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+        .qr-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            font-weight: 500;
+        }
+        .qr-box {
+            background: #ffffff;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            border: 2px dashed rgba(13, 148, 136, 0.3);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            margin-bottom: 14px;
+            position: relative;
+        }
+        .qr-box svg {
+            width: 170px;
+            height: 170px;
+            display: block;
+        }
+        .qr-code-text {
+            font-size: 12px;
+            font-family: monospace;
+            color: var(--text-muted);
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: var(--bg-app);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Link Box */
+        .link-section {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 18px;
+        }
+        .link-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .link-input-group {
+            display: flex;
+            gap: 8px;
+        }
+        .link-input {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background: var(--bg-app);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+            outline: none;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .copy-btn {
+            background: var(--primary-bg);
+            color: var(--primary);
+            border: 1px solid rgba(13, 148, 136, 0.3);
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .copy-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Scan Action Button */
+        .scan-action-btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px -5px rgba(13, 148, 136, 0.35);
+            transition: var(--transition);
+            margin-bottom: 20px;
+        }
+        .scan-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px -5px rgba(13, 148, 136, 0.45);
+        }
+
+        /* Scanner Modal */
+        .scanner-modal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            z-index: 1300;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 24px 30px 24px;
+            color: white;
+        }
+        .scanner-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .scanner-title {
+            font-size: 18px;
+            font-weight: 800;
+        }
+        .close-scanner-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .scanner-viewport {
+            width: 240px;
+            height: 240px;
+            margin: 0 auto;
+            border: 2px solid var(--primary-light);
+            border-radius: 24px;
+            position: relative;
+            box-shadow: 0 0 0 4000px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .scanner-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-light);
+            box-shadow: 0 0 15px var(--primary-light);
+            animation: scanAnimation 2.2s infinite ease-in-out;
+        }
+        @keyframes scanAnimation {
+            0% { top: 5%; }
+            50% { top: 90%; }
+            100% { top: 5%; }
+        }
+        .scanner-guide {
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            margin-top: 14px;
+        }
+        .simulate-scan-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+        }
+        .simulate-scan-btn:hover {
+            background: var(--primary-light);
+        }
+
+        /* Toast Confirmation */
+        .toast-notification {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: #059669;
+            color: #ffffff;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toast-notification.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="telefono">
+    <!-- Status Bar Mockup -->
+    <div class="status-bar">
+        <span class="time" id="status-time">09:43</span>
+        <div class="icons">
+            <span>📶</span>
+            <span>🛜</span>
+            <span>100% 🔋</span>
+        </div>
+    </div>
+
+    <!-- Success Confirmation Toast -->
+    <div class="toast-notification" id="toastNotification">
+        <span class="toast-icon">✅</span>
+        <span class="toast-msg" id="toastMsg">¡Vinculación exitosa!</span>
+    </div>
+
+    <!-- Main Content -->
+    <div class="app-content fade-in">
+        <div class="paciente-header">
+            <a href="dashboard.html" class="back-btn">⬅️</a>
+            <h2>Paciente y Cuidador</h2>
+            <button id="hamburgerBtn" class="hamburger-btn" title="Menú Principal">
+                <span>☰</span>
+            </button>
+        </div>
+
+        <!-- Patient Profile Card -->
+        <div class="patient-card">
+            <div class="patient-avatar" id="patientAvatar">P</div>
+            <div class="patient-name" id="patientName">Paciente CuidaMed</div>
+            <div class="patient-role-badge">
+                <span>🤝</span>
+                <span id="vinculoStatus">Cuidador Vinculado: Asignado</span>
+            </div>
+        </div>
+
+        <!-- QR Code Section -->
+        <div class="qr-section">
+            <div class="qr-title">Código QR del Paciente</div>
+            <div class="qr-desc">Muestra este código al cuidador para asociar su cuenta instantáneamente</div>
+            <div class="qr-box">
+                <!-- Dynamic SVG QR Code Mockup -->
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100" height="100" fill="white"/>
+                    <!-- Top-Left Finder Pattern -->
+                    <rect x="5" y="5" width="30" height="30" fill="#0d9488" rx="4"/>
+                    <rect x="10" y="10" width="20" height="20" fill="white" rx="2"/>
+                    <rect x="14" y="14" width="12" height="12" fill="#0f172a" rx="2"/>
+                    
+                    <!-- Top-Right Finder Pattern -->
+                    <rect x="65" y="5" width="30" height="30" fill="#0d9488" rx="4"/>
+                    <rect x="70" y="10" width="20" height="20" fill="white" rx="2"/>
+                    <rect x="74" y="14" width="12" height="12" fill="#0f172a" rx="2"/>
+                    
+                    <!-- Bottom-Left Finder Pattern -->
+                    <rect x="5" y="65" width="30" height="30" fill="#0d9488" rx="4"/>
+                    <rect x="10" y="70" width="20" height="20" fill="white" rx="2"/>
+                    <rect x="14" y="74" width="12" height="12" fill="#0f172a" rx="2"/>
+                    
+                    <!-- QR Data Modules -->
+                    <rect x="42" y="8" width="6" height="6" fill="#0f172a" rx="1"/>
+                    <rect x="52" y="8" width="6" height="6" fill="#0d9488" rx="1"/>
+                    <rect x="42" y="18" width="6" height="6" fill="#0d9488" rx="1"/>
+                    <rect x="52" y="24" width="6" height="6" fill="#0f172a" rx="1"/>
+                    
+                    <rect x="8" y="42" width="6" height="6" fill="#0d9488" rx="1"/>
+                    <rect x="18" y="42" width="6" height="6" fill="#0f172a" rx="1"/>
+                    <rect x="28" y="42" width="6" height="6" fill="#0d9488" rx="1"/>
+                    <rect x="8" y="52" width="6" height="6" fill="#0f172a" rx="1"/>
+                    <rect x="20" y="52" width="6" height="6" fill="#0d9488" rx="1"/>
+
+                    <rect x="42" y="42" width="16" height="16" fill="#0d9488" rx="3"/>
+                    <rect x="47" y="47" width="6" height="6" fill="white" rx="1"/>
+                    
+                    <rect x="65" y="42" width="6" height="6" fill="#0f172a" rx="1"/>
+                    <rect x="75" y="42" width="6" height="6" fill="#0d9488" rx="1"/>
+                    <rect x="85" y="42" width="6" height="6" fill="#0f172a" rx="1"/>
+                    
+                    <rect x="42" y="65" width="6" height="6" fill="#0f172a" rx="1"/>
+                    <rect x="52" y="65" width="6" height="6" fill="#0d9488" rx="1"/>
+                    <rect x="42" y="75" width="6" height="6" fill="#0d9488" rx="1"/>
+                    <rect x="52" y="85" width="6" height="6" fill="#0f172a" rx="1"/>
+
+                    <rect x="65" y="65" width="12" height="12" fill="#0d9488" rx="2"/>
+                    <rect x="82" y="65" width="12" height="12" fill="#0f172a" rx="2"/>
+                    <rect x="65" y="82" width="12" height="12" fill="#0f172a" rx="2"/>
+                    <rect x="82" y="82" width="12" height="12" fill="#0d9488" rx="2"/>
+                </svg>
+            </div>
+            <div class="qr-code-text" id="patientCodeText">ID: PAC-84920</div>
+        </div>
+
+        <!-- Direct Link Section -->
+        <div class="link-section">
+            <div class="link-title">
+                <span>🔗</span> Enlace de Vinculación
+            </div>
+            <div class="link-input-group">
+                <input type="text" readonly class="link-input" id="linkInputValue" value="https://cuidamed.app/vincular?code=PAC-84920">
+                <button class="copy-btn" id="copyLinkBtn">Copiar</button>
+            </div>
+        </div>
+
+        <!-- Scan QR Button Option -->
+        <button class="scan-action-btn" id="openScannerBtn">
+            <span>📷</span> Escanear QR de Cuidador
+        </button>
+    </div>
+
+    <!-- Scanner Camera Simulator Modal -->
+    <div class="scanner-modal" id="scannerModal">
+        <div class="scanner-header">
+            <div class="scanner-title">Escanear Código QR</div>
+            <button class="close-scanner-btn" id="closeScannerBtn">✕</button>
+        </div>
+        
+        <div>
+            <div class="scanner-viewport">
+                <div class="scanner-line"></div>
+                <span style="font-size: 40px; opacity: 0.25;">📷</span>
+            </div>
+            <p class="scanner-guide">Apunta la cámara al código QR del cuidador o paciente para asociar</p>
+        </div>
+
+        <button class="simulate-scan-btn" id="simulateScanBtn">Simular Escaneo Exitoso ✨</button>
+    </div>
+
+    <!-- Hamburger Menu Drawer Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <div class="menu-drawer">
+            <div class="menu-drawer-header">
+                <h3>Menú Principal</h3>
+                <button class="close-menu-btn" id="closeMenuBtn">✕</button>
+            </div>
+            <nav class="drawer-nav">
+                <a href="paciente.html" class="drawer-item" style="border-color: var(--primary-light); background: var(--primary-bg);">
+                    <span class="drawer-icon">👤</span>
+                    <div class="drawer-text">
+                        <span class="drawer-title" style="color: var(--primary);">Paciente</span>
+                        <span class="drawer-desc">QR, enlace y escáner</span>
+                    </div>
+                    <span class="drawer-arrow">❯</span>
+                </a>
+                <a href="citas.html" class="drawer-item">
+                    <span class="drawer-icon">🩺</span>
+                    <div class="drawer-text">
+                        <span class="drawer-title">Citas Médicas</span>
+                        <span class="drawer-desc">Agenda y consultas médicas</span>
+                    </div>
+                    <span class="drawer-arrow">❯</span>
+                </a>
+                <a href="calendario.html" class="drawer-item">
+                    <span class="drawer-icon">📆</span>
+                    <div class="drawer-text">
+                        <span class="drawer-title">Calendario</span>
+                        <span class="drawer-desc">Vista mensual de eventos</span>
+                    </div>
+                    <span class="drawer-arrow">❯</span>
+                </a>
+                <a href="notas.html" class="drawer-item">
+                    <span class="drawer-icon">📝</span>
+                    <div class="drawer-text">
+                        <span class="drawer-title">Notas</span>
+                        <span class="drawer-desc">Apuntes y recordatorios</span>
+                    </div>
+                    <span class="drawer-arrow">❯</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar Mockup -->
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Inicio</span>
+        </a>
+        <a href="medicamentos.html" class="nav-item">
+            <span class="nav-icon">💊</span>
+            <span class="nav-label">Dosis</span>
+        </a>
+        <a href="citas.html" class="nav-item">
+            <span class="nav-icon">🩺</span>
+            <span class="nav-label">Citas</span>
+        </a>
+        <a href="alertas.html" class="nav-item">
+            <span class="nav-icon">🔔</span>
+            <span class="nav-label">Alertas</span>
+        </a>
+    </nav>
+    
+    <!-- Home Indicator -->
+    <div class="home-indicator"></div>
+</div>
+
+<script>
+    // Auth verification
+    const usuario = JSON.parse(localStorage.getItem("usuarioActivo"));
+    if(!usuario){
+        window.location.href="index.html";
+    } else {
+        document.getElementById("patientName").innerText = usuario.nombre;
+        document.getElementById("patientAvatar").innerText = usuario.nombre.charAt(0).toUpperCase();
+        
+        // Generate patient ID based on name or fallback
+        const code = "PAC-" + Math.abs(usuario.nombre.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0) * 1234).toString().substring(0, 5);
+        document.getElementById("patientCodeText").innerText = "ID: " + code;
+        document.getElementById("linkInputValue").value = "https://cuidamed.app/vincular?code=" + code;
+    }
+
+    // Toast helper
+    function showToast(msg) {
+        const toast = document.getElementById("toastNotification");
+        const toastMsg = document.getElementById("toastMsg");
+        if (!toast) return;
+        toastMsg.innerText = msg;
+        toast.classList.add("show");
+        setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2500);
+    }
+
+    // Copy Link feature
+    document.getElementById("copyLinkBtn").addEventListener("click", () => {
+        const linkInput = document.getElementById("linkInputValue");
+        navigator.clipboard.writeText(linkInput.value).then(() => {
+            showToast("📋 ¡Enlace copiado al portapapeles!");
+        }).catch(() => {
+            linkInput.select();
+            document.execCommand("copy");
+            showToast("📋 ¡Enlace copiado al portapapeles!");
+        });
+    });
+
+    // Scanner Modal Controls
+    const scannerModal = document.getElementById("scannerModal");
+    document.getElementById("openScannerBtn").addEventListener("click", () => {
+        scannerModal.style.display = "flex";
+    });
+    document.getElementById("closeScannerBtn").addEventListener("click", () => {
+        scannerModal.style.display = "none";
+    });
+
+    document.getElementById("simulateScanBtn").addEventListener("click", () => {
+        scannerModal.style.display = "none";
+        document.getElementById("vinculoStatus").innerHTML = "Cuidador Vinculado: <strong>Carlos Ruiz (Activo)</strong>";
+        showToast("🤝 ¡Paciente y Cuidador vinculados con éxito!");
+    });
+
+    // Right Sidebar Drawer Menu Control
+    const hamburgerBtn = document.getElementById("hamburgerBtn");
+    const closeMenuBtn = document.getElementById("closeMenuBtn");
+    const menuOverlay = document.getElementById("menuOverlay");
+
+    if (hamburgerBtn && menuOverlay) {
+        hamburgerBtn.addEventListener("click", () => {
+            menuOverlay.classList.add("active");
+        });
+    }
+
+    if (closeMenuBtn && menuOverlay) {
+        closeMenuBtn.addEventListener("click", () => {
+            menuOverlay.classList.remove("active");
+        });
+    }
+
+    if (menuOverlay) {
+        menuOverlay.addEventListener("click", (e) => {
+            if (e.target === menuOverlay) {
+                menuOverlay.classList.remove("active");
+            }
+        });
+    }
+</script>
+</body>
+</html>
